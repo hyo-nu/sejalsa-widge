@@ -29,7 +29,7 @@ svg text{font-family:inherit}
   <div class="top"><div><h1>2주 단위 예상 수익 · 세차 대수</h1><p class="sub">실제 급여 정산 주기 기준 · 세전 예상 금액</p></div><div class="legend"><span><b></b>예상 수익</span><span><em></em>완료 대수</span></div></div>
   <div class="viewport"><svg id="chart" role="img" aria-label="2주 정산 기간별 예상 수익 막대 및 완료 세차 대수 꺾은선 차트" viewBox="0 0 620 220"></svg></div>
   <div id="tip" role="tooltip" aria-live="polite"></div>
-  <div class="foot" id="foot">수익 = 일별 총 지급액 + 예상 별점 인센티브 (미확정 포함)</div>
+  <div class="foot" id="foot">수익 = 일별 지급액 − 주차비 환급 + 미포함 예상 인센티브</div>
 </section>
 <script>
 const svg=document.getElementById('chart'),tip=document.getElementById('tip'),foot=document.getElementById('foot');
