@@ -4,10 +4,10 @@
       "count": 23,
       "deposit": 436589,
       "averageMinutes": 62.5,
-      "hourly": 19186,
-      "km": 188.3,
-      "fuel": 27063,
-      "afterFuel": 526937,
+      "hourly": 22839,
+      "km": 197.6,
+      "fuel": 28399,
+      "afterFuel": 518601,
       "hasWorkIncome": true
     }
   },
@@ -17,21 +17,24 @@
       "end": "2026-11-07",
       "income": 30750,
       "cars": 1,
-      "incentive": 0
+      "incentive": 0,
+      "parkingExcluded": 0
     },
     {
       "start": "2026-11-08",
       "end": "2026-11-21",
-      "income": 420500,
+      "income": 413500,
       "cars": 17,
-      "incentive": 17000
+      "incentive": 17000,
+      "parkingExcluded": 7000
     },
     {
       "start": "2026-11-22",
       "end": "2026-12-05",
       "income": 102750,
       "cars": 5,
-      "incentive": 2000
+      "incentive": 2000,
+      "parkingExcluded": 6000
     }
   ],
   "byCarClass": [
@@ -75,22 +78,22 @@
       "class": "중형·대형 SUV",
       "내부만": null,
       "외부만": {
-        "average": 32.7,
-        "count": 3
+        "average": 33.5,
+        "count": 4
       },
       "내부+외부": {
-        "average": 67.9,
-        "count": 7
+        "average": 70.3,
+        "count": 8
       }
     }
   ],
   "count": 23,
   "deposit": 436589,
   "averageMinutes": 62.5,
-  "hourly": 19186,
-  "km": 188.3,
-  "fuel": 27063,
-  "afterFuel": 526937,
+  "hourly": 22839,
+  "km": 197.6,
+  "fuel": 28399,
+  "afterFuel": 518601,
   "hasWorkIncome": true,
-  "updatedAt": "2026-11-30T01:56:36.505Z"
+  "updatedAt": "2026-11-30T08:12:32.248Z"
 }
