@@ -1,5 +1,5 @@
 {
-  "note": "Notion 이동 DB가 기존 GitHub Notion integration에 공유되기 전 임시 복제본; 이후에는 Notion 우선",
+  "note": "Notion 이동 기록의 검증된 날짜별 복제본. GitHub Actions에서 Notion 이동 DB 접근이 불가하면 이 기록으로 유류비를 계산합니다. 신규 기록은 동기화 필요.",
   "rows": [
     {
       "date": "2026-11-08",
@@ -40,6 +40,24 @@
     {
       "date": "2026-11-21",
       "km": 30,
+      "efficiency": 12.9,
+      "fuelPrice": 1854
+    },
+    {
+      "date": "2026-11-24",
+      "km": 7.6,
+      "efficiency": 12.9,
+      "fuelPrice": 1854
+    },
+    {
+      "date": "2026-11-27",
+      "km": 13,
+      "efficiency": 12.9,
+      "fuelPrice": 1854
+    },
+    {
+      "date": "2026-11-29",
+      "km": 9.3,
       "efficiency": 12.9,
       "fuelPrice": 1854
     }
