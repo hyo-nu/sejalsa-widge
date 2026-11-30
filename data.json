@@ -5,9 +5,13 @@
       "deposit": 436589,
       "averageMinutes": 62.5,
       "hourly": 22839,
-      "km": 197.6,
-      "fuel": 28399,
-      "afterFuel": 518601,
+      "travelHourly": 17375,
+      "km": 188.3,
+      "fuel": 27063,
+      "income": 547000,
+      "estimatedTax": 18051,
+      "netProfit": 501886,
+      "afterFuel": 519937,
       "hasWorkIncome": true
     }
   },
@@ -91,9 +95,13 @@
   "deposit": 436589,
   "averageMinutes": 62.5,
   "hourly": 22839,
-  "km": 197.6,
-  "fuel": 28399,
-  "afterFuel": 518601,
+  "travelHourly": 17375,
+  "km": 188.3,
+  "fuel": 27063,
+  "income": 547000,
+  "estimatedTax": 18051,
+  "netProfit": 501886,
+  "afterFuel": 519937,
   "hasWorkIncome": true,
-  "updatedAt": "2026-11-30T08:12:32.248Z"
+  "updatedAt": "2026-11-30T08:51:09.003Z"
 }
