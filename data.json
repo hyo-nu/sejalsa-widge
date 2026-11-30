@@ -10,8 +10,9 @@
       "fuel": 31360,
       "income": 547000,
       "estimatedTax": 18051,
+      "afterTaxIncome": 528949,
       "netProfit": 497589,
-      "afterFuel": 515640,
+      "afterFuel": 497589,
       "hasWorkIncome": true
     }
   },
@@ -100,8 +101,9 @@
   "fuel": 31360,
   "income": 547000,
   "estimatedTax": 18051,
+  "afterTaxIncome": 528949,
   "netProfit": 497589,
-  "afterFuel": 515640,
+  "afterFuel": 497589,
   "hasWorkIncome": true,
-  "updatedAt": "2026-11-30T08:52:27.443Z"
+  "updatedAt": "2026-11-30T09:06:42.081Z"
 }
