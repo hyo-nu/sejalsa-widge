@@ -7,32 +7,40 @@
 .period{display:inline-flex;gap:3px;border-radius:10px;background:light-dark(#eef2f7,#333);padding:3px}
 .period button{border:0;border-radius:8px;padding:8px 12px;background:transparent;color:inherit;font:600 12px inherit;cursor:pointer}
 .period button[aria-pressed="true"]{background:light-dark(white,#50545b);box-shadow:0 1px 4px #0002;color:#387de4}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.card-primary{border-color:light-dark(#afcaff,#577ab7);background:light-dark(#f3f7ff,#283449)}
+.card-primary .value{color:light-dark(#2874e5,#75adff)}
 .card{background:light-dark(#fff,#222);border:1px solid light-dark(#e3e8f0,#444);border-radius:16px;padding:18px 16px;min-width:0}
 .label{font-size:14px;color:light-dark(#64748b,#aaa);margin-bottom:12px}
 .value{font-size:clamp(24px,4.6vw,42px);font-weight:800;letter-spacing:-1.2px;color:#387de4;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .meta{font-size:11px;color:#94a3b8;margin-top:9px}
 .separator{font-size:12px;font-weight:700;color:light-dark(#64748b,#aaa);margin:14px 0 9px}
-.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .extra .card{padding:14px 12px}.extra .label{font-size:12px;margin-bottom:9px}.extra .value{font-size:clamp(16px,2.8vw,28px)}
 .note{font-size:10px;line-height:1.5;color:light-dark(#7b8796,#a9b0bb);margin-top:9px}
-@media(max-width:550px){.extra{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.extra{gap:8px}.card{padding:13px 11px}.value{font-size:25px}}
+@media(max-width:550px){.grid-secondary,.extra{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.grid-secondary,.extra{gap:8px}.card{padding:13px 11px}.value{font-size:clamp(20px,5vw,28px)}}
 </style></head>
 <body>
 <div class="top"><div id="periodText" class="note" aria-live="polite">전체 기간</div><div class="period" role="group" aria-label="집계 기간">
 <button id="all" type="button" aria-pressed="true">전체 누적</button><button id="month" type="button" aria-pressed="false">이번 달</button></div></div>
-<main class="grid" id="cards" aria-live="polite"></main><div class="separator">이동 및 유류비</div><section class="extra" id="extra" aria-live="polite"></section>
-<div class="note">유류비는 업무 이동거리 × 레이 2026년형 공인연비(12.9km/L)·기준 유가로 산정한 추정액입니다. '유류비 차감 예상 수익'은 주차비 환급을 제외한 업무 수익(세차 보수, 인센티브, 이동 수당 등)에서 해당 연료비만 차감하며 보험·정비비·세금은 포함하지 않습니다. 실제 입금액은 정산건의 지급 예정일을 기준으로 월 분류합니다.</div>
+<main class="grid" id="cards" aria-live="polite"></main><section class="grid-secondary" id="secondary" aria-live="polite"></section><div class="separator">이동 및 유류비</div><section class="extra" id="extra" aria-live="polite"></section>
+<div class="note">누적 예상 순수익 = 주차비를 제외한 업무 수익 − 추정 원천징수(3.3%) − 예상 유류비. 세차 및 이동 포함 시간당 수익은 세전 업무 수익 기준이며, 이동 시간은 평균 25km/h로 추산합니다. 이동 중 대기·주차·장비 준비 시간과 보험·정비비·차량 감가상각비 등은 포함하지 않습니다. 유류비는 업무 이동거리와 해당 기록의 연비·유가로 추정합니다.</div>
 <script>
-const main=[['count','총 세차 대수','대'],['deposit','실제 입금액','원'],['averageMinutes','평균 작업 시간','분'],['hourly','시간당 수익','원']];
-const extra=[['km','업무 이동거리','km'],['fuel','예상 유류비','원'],['afterFuel','유류비 차감 예상 수익','원']];
+const main=[['count','총 세차 대수','대'],['netProfit','누적 예상 순수익','원']];
+const secondary=[['averageMinutes','평균 작업 시간','분'],['hourly','세차 시간당 수익','원'],['travelHourly','이동 포함 예상 시간당 수익','원']];
+const extra=[['km','업무 이동거리','km'],['fuel','예상 유류비','원'],['afterFuel','유류비 차감 예상 수익 (세전)','원']];
 const nf=(v,key,unit)=>v==null?'—':Number(v).toLocaleString('ko-KR',{maximumFractionDigits:key==='averageMinutes'||key==='km'?1:0})+unit;
+const descriptions={netProfit:'주차비 제외 업무 수익 − 예상 세금 − 유류비',hourly:'세차 작업 시간만 기준',travelHourly:'평균 이동속도 25km/h 가정',afterFuel:'주차비 제외 업무 수익 − 유류비'};
 let data=null, period='all';
-function cards(defs,d){return defs.map(([key,label,unit])=>'<article class="card"><div class="label">'+label+'</div><div class="value">'+(key==='afterFuel'&&!d.hasWorkIncome?'—':nf(d[key],key,unit))+'</div><div class="meta">'+(key==='afterFuel'?'주차비 제외 업무 수익 − 예상 유류비':'')+'</div></article>').join('')}
+function cards(defs,d){
+ return defs.map(([key,label,unit])=>'<article class="card'+(key==='netProfit'?' card-primary':'')+'"><div class="label">'+label+'</div><div class="value">'+(!d.hasWorkIncome&&['netProfit','afterFuel'].includes(key)?'—':nf(d[key],key,unit))+'</div><div class="meta">'+(descriptions[key]||'')+'</div></article>').join('');
+}
 function render(){
  const now=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit'}).format(new Date()).slice(0,7);
- const d=period==='month'?(data.byMonth?.[now]??{count:0,deposit:0,averageMinutes:0,hourly:0,km:0,fuel:0,afterFuel:0,hasWorkIncome:false}):data;
+ const d=period==='month'?(data.byMonth?.[now]??{count:0,netProfit:0,averageMinutes:0,hourly:0,travelHourly:0,km:0,fuel:0,afterFuel:0,hasWorkIncome:false}):data;
  document.getElementById('cards').innerHTML=cards(main,d);
+ document.getElementById('secondary').innerHTML=cards(secondary,d);
  document.getElementById('extra').innerHTML=cards(extra,d);
  document.getElementById('periodText').textContent=(period==='month'?now.replace('-','년 ')+'월':'전체 누적')+' · 마지막 집계 '+(data.updatedAt?new Date(data.updatedAt).toLocaleString('ko-KR'):'대기');
  for(const p of ['all','month'])document.getElementById(p).setAttribute('aria-pressed',String(p===period));
