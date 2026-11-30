@@ -162,7 +162,17 @@ function makeStats(washes, pays, dailies, moves) {
   const income = dailies.reduce((n,row)=>n+dailyWorkIncome(row.properties).income,0);
   const km = moves.reduce((n,r)=>n+(Number(r.km)||0),0);
   const fuel = moves.reduce((n,r)=>n+(r.efficiency>0 ? (Number(r.km)||0)/r.efficiency*(Number(r.fuelPrice)||0) : 0),0);
-  return {count:finished.length,deposit:Math.round(paid),averageMinutes:valid.length?Math.round(totalMinutes/valid.length*10)/10:0,hourly:totalMinutes?Math.round(income*60/totalMinutes):0,km:Math.round(km*10)/10,fuel:Math.round(fuel),afterFuel:Math.round(income-fuel),hasWorkIncome:dailies.length>0};
+  const estimatedTax = Math.round(income * 0.033);
+  const travelMinutes = km / 25 * 60; // Estimated driving time at 25 km/h; waiting time excluded.
+  return {
+    count:finished.length, deposit:Math.round(paid),
+    averageMinutes:valid.length?Math.round(totalMinutes/valid.length*10)/10:0,
+    hourly:totalMinutes?Math.round(income*60/totalMinutes):0,
+    travelHourly:totalMinutes+travelMinutes?Math.round(income*60/(totalMinutes+travelMinutes)):0,
+    km:Math.round(km*10)/10, fuel:Math.round(fuel), income:Math.round(income),
+    estimatedTax, netProfit:Math.round(income-estimatedTax-fuel),
+    afterFuel:Math.round(income-fuel), hasWorkIncome:dailies.length>0
+  };
 }
 const allStats = makeStats(wash,payroll,dailyPay,movements);
 const monthKeys = new Set([
