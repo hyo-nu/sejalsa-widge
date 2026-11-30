@@ -170,8 +170,9 @@ function makeStats(washes, pays, dailies, moves) {
     hourly:totalMinutes?Math.round(income*60/totalMinutes):0,
     travelHourly:totalMinutes+travelMinutes?Math.round(income*60/(totalMinutes+travelMinutes)):0,
     km:Math.round(km*10)/10, fuel:Math.round(fuel), income:Math.round(income),
-    estimatedTax, netProfit:Math.round(income-estimatedTax-fuel),
-    afterFuel:Math.round(income-fuel), hasWorkIncome:dailies.length>0
+    estimatedTax, afterTaxIncome:Math.round(income-estimatedTax),
+    netProfit:Math.round(income-estimatedTax-fuel),
+    afterFuel:Math.round(income-estimatedTax-fuel), hasWorkIncome:dailies.length>0
   };
 }
 const allStats = makeStats(wash,payroll,dailyPay,movements);
