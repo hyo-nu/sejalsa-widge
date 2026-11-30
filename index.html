@@ -34,7 +34,7 @@ const nf=(v,key,unit)=>v==null?'—':Number(v).toLocaleString('ko-KR',{maximumFr
 const descriptions={netProfit:'주차비 제외 업무 수익 − 예상 세금 − 유류비',hourly:'세차 작업 시간만 기준',travelHourly:'평균 이동속도 25km/h 가정',afterFuel:'주차비 제외 업무 수익 − 유류비'};
 let data=null, period='all';
 function cards(defs,d){
- return defs.map(([key,label,unit])=>'<article class="card'+(key==='netProfit'?' card-primary':'')+'"><div class="label">'+label+'</div><div class="value">'+(!d.hasWorkIncome&&['netProfit','afterFuel'].includes(key)?'—':nf(d[key],key,unit))+'</div><div class="meta">'+(descriptions[key]||'')+'</div></article>').join('');
+ return defs.map(([key,label,unit])=>'<article class="card'+(key==='netProfit'?' card-primary':'')+'"><div class="label">'+(key==='netProfit'&&period==='month'?'이번 달 예상 순수익':label)+'</div><div class="value">'+(!d.hasWorkIncome&&['netProfit','afterFuel'].includes(key)?'—':nf(d[key],key,unit))+'</div><div class="meta">'+(descriptions[key]||'')+'</div></article>').join('');
 }
 function render(){
  const now=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit'}).format(new Date()).slice(0,7);
