@@ -31,14 +31,24 @@ const [wash, payroll, dailyPay] = await Promise.all([getRows(washId), getRows(pa
 const completed = wash.filter(row =>
   (row.properties['세차 상태']?.select?.name || row.properties['세차 상태']?.status?.name) === '완료'
 );
-const timed = completed.filter(row => {
-  const value = row.properties['작업 시간(분)']?.number;
-  return typeof value === 'number' && Number.isFinite(value) && value > 0;
-});
-const minutes = timed.reduce((sum, row) => sum + row.properties['작업 시간(분)'].number, 0);
-const gross = timed.reduce((sum, row) =>
-  sum + (Number(row.properties['세차 보수(원)']?.number ?? row.properties['세차 보수(원)']?.formula?.number) || 0) + (Number(row.properties['부가서비스 보수(원)']?.number) || 0), 0);
-const deposit = payroll.reduce((sum, row) => sum + (Number(row.properties['실제 입금액(원)']?.number) || 0), 0);
+// Use the daily payout ledger as the single source for earnings across KPI and charts.
+// Parking is an expense reimbursement, not earnings. Estimated incentives are only
+// added when they are not already included in the daily payout total.
+const amount = (p, key) => Number(p[key]?.number) || 0;
+function dailyWorkIncome(p) {
+  const payout = amount(p, '총 지급액(원)');
+  const parking = amount(p, '주차비 정산(원)');
+  const estimatedBonus = amount(p, '예상 별점 인센티브(원)');
+  const detailedPayout = [
+    '세차 진행 보수(원)', '부가서비스 보수(원)', '단지 이동 수당(원)',
+    '본사 재량 추가 수당(원)', '주차비 정산(원)'
+  ].reduce((sum, key) => sum + amount(p, key), 0);
+  // A nonzero difference that covers the incentive suggests the payout
+  // already contains it; avoid adding the estimated bonus a second time.
+  const included = estimatedBonus > 0 && payout - detailedPayout >= estimatedBonus;
+  const extraBonus = included ? 0 : estimatedBonus;
+  return { income: payout - parking + extraBonus, incentive: extraBonus };
+}
 // Practical cleaning-size groups, independent of legal vehicle class.
 // Match model names only in memory. Never export model names or registration numbers.
 const classes = ['경차', '소형·준중형', '중형', '대형', '소형·준중형 SUV', '중형·대형 SUV'];
@@ -46,7 +56,7 @@ const types = ['내부만', '외부만', '내부+외부'];
 const modelGroups = [
   ['경차', ['모닝', '기아 레이', 'KIA RAY', '캐스퍼', '스파크', '마티즈']],
   ['소형·준중형 SUV', ['티볼리', '투싼', '코나', '셀토스', '스포티지', '니로', '트랙스', '트레일블레이저', 'XM3', 'QM3', '베뉴', 'XC40', '렉서스 NX', 'NX350', 'NX300', 'GLA', 'GLB', 'Q3']],
-  ['중형·대형 SUV', ['팰리세이드', '쏘렌토', '싼타페', 'XC60', 'XC90', 'BMW X4', 'BMW X5', 'BMW X6', '벤츠 GLE', '벤츠 GLS', 'EQS SUV', '모델 Y', '모델 X', '폴스타 4', 'EV9', 'GV70', 'GV80', '카이엔', '마칸']],
+  ['중형·대형 SUV', ['팰리세이드', '쏘렌토', '싼타페', 'XC60', 'XC90', 'BMW X4', 'BMW X5', 'BMW X6', '벤츠 GLE', '벤츠 GLS', 'EQS SUV', '모델 Y', '모델 X', '폴스타 4', '레인지로버', 'G-클래스', 'EV9', 'GV70', 'GV80', '카이엔', '마칸']],
   ['소형·준중형', ['아반떼', 'K3', '엑센트', '베르나', '아이오닉 5', '아이오닉 6', '골프', 'A3']],
   ['대형', ['K8', 'K9', '그랜저', 'G80', 'G90', 'BMW 5시리즈', 'BMW 7시리즈', '벤츠 E-클래스', '벤츠 S-클래스', 'E클래스', 'S클래스']],
   ['중형', ['K5', '쏘나타', '모델 3', '머스탱', 'SM6', '말리부', 'BMW 3시리즈', '벤츠 C-클래스', 'A4']]
@@ -111,10 +121,9 @@ for (const row of dailyPay) {
   const p = row.properties;
   const bucket = bucketFor(periodFor(p['업무일']?.date?.start?.slice(0, 10)));
   if (!bucket) continue;
-  const base = Number(p['총 지급액(원)']?.number) || 0;
-  const bonus = Number(p['예상 별점 인센티브(원)']?.number) || 0;
-  bucket.income += base + bonus;
-  bucket.incentive += bonus;
+  const earned = dailyWorkIncome(p);
+  bucket.income += earned.income;
+  bucket.incentive += earned.incentive;
 }
 for (const row of completed) {
   const bucket = bucketFor(periodFor(row.properties['작업일']?.date?.start?.slice(0, 10)));
@@ -148,12 +157,11 @@ function makeStats(washes, pays, dailies, moves) {
   const finished = washes.filter(row => (row.properties['세차 상태']?.select?.name || row.properties['세차 상태']?.status?.name) === '완료');
   const valid = finished.filter(row => Number.isFinite(row.properties['작업 시간(분)']?.number) && row.properties['작업 시간(분)'].number > 0);
   const totalMinutes = valid.reduce((n,row)=>n+row.properties['작업 시간(분)'].number,0);
-  const grossValue = valid.reduce((n,row)=>n+(Number(row.properties['세차 보수(원)']?.number ?? row.properties['세차 보수(원)']?.formula?.number)||0)+(Number(row.properties['부가서비스 보수(원)']?.number)||0),0);
-  const paid = pays.reduce((n,row)=>n+(Number(row.properties['실제 입금액(원)']?.number)||0),0);
-  const income = dailies.reduce((n,row)=>n+(Number(row.properties['총 지급액(원)']?.number)||0)+(Number(row.properties['예상 별점 인센티브(원)']?.number)||0),0);
+  const paid = pays.reduce((n,row)=>n+amount(row.properties, '실제 입금액(원)'),0);
+  const income = dailies.reduce((n,row)=>n+dailyWorkIncome(row.properties).income,0);
   const km = moves.reduce((n,r)=>n+(Number(r.km)||0),0);
   const fuel = moves.reduce((n,r)=>n+(r.efficiency>0 ? (Number(r.km)||0)/r.efficiency*(Number(r.fuelPrice)||0) : 0),0);
-  return {count:finished.length,deposit:Math.round(paid),averageMinutes:valid.length?Math.round(totalMinutes/valid.length*10)/10:0,hourly:totalMinutes?Math.round(grossValue*60/totalMinutes):0,km:Math.round(km*10)/10,fuel:Math.round(fuel),afterFuel:Math.round(income-fuel),hasWorkIncome:dailies.length>0};
+  return {count:finished.length,deposit:Math.round(paid),averageMinutes:valid.length?Math.round(totalMinutes/valid.length*10)/10:0,hourly:totalMinutes?Math.round(income*60/totalMinutes):0,km:Math.round(km*10)/10,fuel:Math.round(fuel),afterFuel:Math.round(income-fuel),hasWorkIncome:dailies.length>0};
 }
 const allStats = makeStats(wash,payroll,dailyPay,movements);
 const monthKeys = new Set([
