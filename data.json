@@ -1,13 +1,13 @@
 {
   "byMonth": {
     "2026-11": {
-      "count": 20,
+      "count": 23,
       "deposit": 436589,
-      "averageMinutes": 64.3,
-      "hourly": 18558,
+      "averageMinutes": 62.5,
+      "hourly": 19186,
       "km": 188.3,
       "fuel": 27063,
-      "afterFuel": 462187,
+      "afterFuel": 526937,
       "hasWorkIncome": true
     }
   },
@@ -29,8 +29,8 @@
     {
       "start": "2026-11-22",
       "end": "2026-12-05",
-      "income": 38000,
-      "cars": 2,
+      "income": 102750,
+      "cars": 5,
       "incentive": 2000
     }
   ],
@@ -79,18 +79,18 @@
         "count": 3
       },
       "내부+외부": {
-        "average": 72,
-        "count": 5
+        "average": 67.9,
+        "count": 7
       }
     }
   ],
-  "count": 20,
+  "count": 23,
   "deposit": 436589,
-  "averageMinutes": 64.3,
-  "hourly": 18558,
+  "averageMinutes": 62.5,
+  "hourly": 19186,
   "km": 188.3,
   "fuel": 27063,
-  "afterFuel": 462187,
+  "afterFuel": 526937,
   "hasWorkIncome": true,
-  "updatedAt": "2026-11-29T19:18:03.188Z"
+  "updatedAt": "2026-11-30T01:56:36.505Z"
 }
