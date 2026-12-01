@@ -14,6 +14,21 @@
       "netProfit": 563620,
       "afterFuel": 563620,
       "hasWorkIncome": true
+    },
+    "2026-12": {
+      "count": 0,
+      "deposit": 0,
+      "averageMinutes": 0,
+      "hourly": 0,
+      "travelHourly": 0,
+      "km": 0,
+      "fuel": 0,
+      "income": 0,
+      "estimatedTax": 0,
+      "afterTaxIncome": 0,
+      "netProfit": 0,
+      "afterFuel": 0,
+      "hasWorkIncome": true
     }
   },
   "byPayPeriod": [
@@ -108,5 +123,5 @@
   "netProfit": 563620,
   "afterFuel": 563620,
   "hasWorkIncome": true,
-  "updatedAt": "2026-12-01T02:15:22.069Z"
+  "updatedAt": "2026-12-01T08:08:31.268Z"
 }
