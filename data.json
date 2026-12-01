@@ -1,18 +1,18 @@
 {
   "byMonth": {
     "2026-11": {
-      "count": 23,
+      "count": 27,
       "deposit": 436589,
-      "averageMinutes": 62.5,
-      "hourly": 23048,
-      "travelHourly": 16391,
+      "averageMinutes": 58.5,
+      "hourly": 23521,
+      "travelHourly": 17173,
       "km": 243.2,
       "fuel": 34953,
-      "income": 552000,
-      "estimatedTax": 18216,
-      "afterTaxIncome": 533784,
-      "netProfit": 498831,
-      "afterFuel": 498831,
+      "income": 619000,
+      "estimatedTax": 20427,
+      "afterTaxIncome": 598573,
+      "netProfit": 563620,
+      "afterFuel": 563620,
       "hasWorkIncome": true
     }
   },
@@ -28,17 +28,17 @@
     {
       "start": "2026-11-08",
       "end": "2026-11-21",
-      "income": 413500,
+      "income": 406500,
       "cars": 17,
       "incentive": 17000,
-      "parkingExcluded": 7000
+      "parkingExcluded": 14000
     },
     {
       "start": "2026-11-22",
       "end": "2026-12-05",
-      "income": 107750,
-      "cars": 5,
-      "incentive": 7000,
+      "income": 181750,
+      "cars": 9,
+      "incentive": 9000,
       "parkingExcluded": 6000
     }
   ],
@@ -47,8 +47,8 @@
       "class": "중형",
       "내부만": null,
       "외부만": {
-        "average": 48.7,
-        "count": 3
+        "average": 43.8,
+        "count": 5
       },
       "내부+외부": {
         "average": 90,
@@ -81,10 +81,13 @@
     },
     {
       "class": "중형·대형 SUV",
-      "내부만": null,
+      "내부만": {
+        "average": 42,
+        "count": 1
+      },
       "외부만": {
-        "average": 33.5,
-        "count": 4
+        "average": 32.2,
+        "count": 5
       },
       "내부+외부": {
         "average": 70.3,
@@ -92,18 +95,18 @@
       }
     }
   ],
-  "count": 23,
+  "count": 27,
   "deposit": 436589,
-  "averageMinutes": 62.5,
-  "hourly": 23048,
-  "travelHourly": 16391,
+  "averageMinutes": 58.5,
+  "hourly": 23521,
+  "travelHourly": 17173,
   "km": 243.2,
   "fuel": 34953,
-  "income": 552000,
-  "estimatedTax": 18216,
-  "afterTaxIncome": 533784,
-  "netProfit": 498831,
-  "afterFuel": 498831,
+  "income": 619000,
+  "estimatedTax": 20427,
+  "afterTaxIncome": 598573,
+  "netProfit": 563620,
+  "afterFuel": 563620,
   "hasWorkIncome": true,
-  "updatedAt": "2026-11-30T16:04:10.451Z"
+  "updatedAt": "2026-12-01T02:15:22.069Z"
 }
