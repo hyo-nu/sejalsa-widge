@@ -4,15 +4,15 @@
       "count": 27,
       "deposit": 436589,
       "averageMinutes": 58.5,
-      "hourly": 23521,
-      "travelHourly": 17173,
+      "hourly": 23711,
+      "travelHourly": 17312,
       "km": 243.2,
       "fuel": 34953,
-      "income": 619000,
-      "estimatedTax": 20427,
-      "afterTaxIncome": 598573,
-      "netProfit": 563620,
-      "afterFuel": 563620,
+      "income": 624000,
+      "estimatedTax": 20592,
+      "afterTaxIncome": 603408,
+      "netProfit": 568455,
+      "afterFuel": 568455,
       "hasWorkIncome": true
     },
     "2026-12": {
@@ -51,9 +51,9 @@
     {
       "start": "2026-11-22",
       "end": "2026-12-05",
-      "income": 181750,
+      "income": 186750,
       "cars": 9,
-      "incentive": 9000,
+      "incentive": 14000,
       "parkingExcluded": 6000
     }
   ],
@@ -113,15 +113,15 @@
   "count": 27,
   "deposit": 436589,
   "averageMinutes": 58.5,
-  "hourly": 23521,
-  "travelHourly": 17173,
+  "hourly": 23711,
+  "travelHourly": 17312,
   "km": 243.2,
   "fuel": 34953,
-  "income": 619000,
-  "estimatedTax": 20427,
-  "afterTaxIncome": 598573,
-  "netProfit": 563620,
-  "afterFuel": 563620,
+  "income": 624000,
+  "estimatedTax": 20592,
+  "afterTaxIncome": 603408,
+  "netProfit": 568455,
+  "afterFuel": 568455,
   "hasWorkIncome": true,
-  "updatedAt": "2026-12-01T08:08:31.268Z"
+  "updatedAt": "2026-12-01T19:32:44.919Z"
 }
