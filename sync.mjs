@@ -112,7 +112,7 @@ function periodFor(dateString) {
 }
 function bucketFor(period) {
   if (!period) return null;
-  if (!buckets.has(period.key)) buckets.set(period.key, { start: period.key, end: period.end, income: 0, cars: 0, incentive: 0, parkingExcluded: 0 });
+  if (!buckets.has(period.key)) buckets.set(period.key, { start: period.key, end: period.end, income: 0, cars: 0, incentive: 0, parkingReimbursement: 0 });
   return buckets.get(period.key);
 }
 for (const row of dailyPay) {
@@ -120,9 +120,10 @@ for (const row of dailyPay) {
   const bucket = bucketFor(periodFor(p['업무일']?.date?.start?.slice(0, 10)));
   if (!bucket) continue;
   const earned = dailyWorkIncome(p);
-  bucket.income += earned.income;
+  const parking = amount(p, '주차비 정산(원)');
+  bucket.income += earned.income + parking; // Chart includes parking reimbursements; KPIs remain unchanged.
   bucket.incentive += earned.incentive;
-  bucket.parkingExcluded += amount(p, '주차비 정산(원)');
+  bucket.parkingReimbursement += parking;
 }
 for (const row of completed) {
   const bucket = bucketFor(periodFor(row.properties['작업일']?.date?.start?.slice(0, 10)));
