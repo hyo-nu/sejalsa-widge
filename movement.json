@@ -66,6 +66,12 @@
       "km": 25,
       "efficiency": 12.9,
       "fuelPrice": 1854
+    },
+    {
+      "date": "2026-12-01",
+      "km": 44.5,
+      "efficiency": 12.9,
+      "fuelPrice": 1854
     }
   ]
 }
