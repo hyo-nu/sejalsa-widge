@@ -51,13 +51,13 @@ function draw(rows){
  svg.style.minWidth=width>620?width+'px':'290px';
  const maxIncome=Math.max(10000,...rows.map(r=>r.income||0)), maxCars=Math.max(1,...rows.map(r=>r.cars||0));
  const nice=(max)=>{const mag=Math.pow(10,Math.floor(Math.log10(max||1)));const scaled=max/mag;return (scaled<=1?1:scaled<=2?2:scaled<=5?5:10)*mag};
- const incomeLimit=nice(maxIncome*1.12), carLimit=Math.max(4,Math.ceil(maxCars*1.12));
+ const incomeLimit=nice(maxIncome*1.12), carLimit=Math.max(4,Math.ceil(maxCars*1.12/4)*4);
  const x=i=>left+W*(i+.5)/rows.length, yIncome=v=>top+H*(1-v/incomeLimit),yCars=v=>top+H*(1-v/carLimit);
  function el(tag,attrs={},text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!=null)e.textContent=text;svg.appendChild(e);return e;}
  for(let i=0;i<=4;i++){
   const y=top+H*i/4;el('line',{x1:left,y1:y,x2:width-right,y2:y,class:'gridline'});
   el('text',{x:left-11,y:y+4,'text-anchor':'end',class:'axis'},fmt(incomeLimit*(4-i)/4));
-  el('text',{x:width-right+10,y:y+4,class:'axis'},((carLimit*(4-i)/4)).toFixed(1).replace(/\\.0$/,''));
+  el('text',{x:width-right+10,y:y+4,class:'axis'},String(carLimit*(4-i)/4));
  }
  el('text',{x:left-8,y:13,class:'axis','text-anchor':'end'},'원');
  el('text',{x:width-right+10,y:13,class:'axis'},'대');
