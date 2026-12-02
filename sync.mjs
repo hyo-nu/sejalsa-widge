@@ -34,20 +34,18 @@ const completed = wash.filter(row =>
 // Use the daily payout ledger as the single source for earnings across KPI and charts.
 // Parking is an expense reimbursement, not earnings. Estimated incentives are only
 // added when they are not already included in the daily payout total.
-const amount = (p, key) => Number(p[key]?.number) || 0;
+const amount = (p, key) => Number(p[key]?.number ?? p[key]?.formula?.number) || 0;
+// Match Notion's "총 지급액(원)" formula: sum each payout component exactly once.
+// Parking reimbursements belong in the displayed total, but are not work income.
+const payoutComponents = [
+  '세차 진행 보수(원)', '부가서비스 보수(원)', '단지 이동 수당(원)',
+  '본사 재량 추가 수당(원)', '예상 별점 인센티브(원)', '주차비 정산(원)'
+];
 function dailyWorkIncome(p) {
-  const payout = amount(p, '총 지급액(원)');
+  const total = payoutComponents.reduce((sum, key) => sum + amount(p, key), 0);
   const parking = amount(p, '주차비 정산(원)');
-  const estimatedBonus = amount(p, '예상 별점 인센티브(원)');
-  const detailedPayout = [
-    '세차 진행 보수(원)', '부가서비스 보수(원)', '단지 이동 수당(원)',
-    '본사 재량 추가 수당(원)', '주차비 정산(원)'
-  ].reduce((sum, key) => sum + amount(p, key), 0);
-  // A nonzero difference that covers the incentive suggests the payout
-  // already contains it; avoid adding the estimated bonus a second time.
-  const included = estimatedBonus > 0 && payout - detailedPayout >= estimatedBonus;
-  const extraBonus = included ? 0 : estimatedBonus;
-  return { income: payout - parking + extraBonus, incentive: extraBonus };
+  const incentive = amount(p, '예상 별점 인센티브(원)');
+  return { income: total - parking, incentive };
 }
 // Practical cleaning-size groups, independent of legal vehicle class.
 // Match model names only in memory. Never export model names or registration numbers.
