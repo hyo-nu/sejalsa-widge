@@ -1,3 +1,4 @@
+// Manual Notion data refresh trigger (2026-12-02).
 import fs from 'node:fs/promises';
 
 const token = process.env.NOTION_TOKEN;
