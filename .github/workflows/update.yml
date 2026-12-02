@@ -8,7 +8,7 @@ on:
       - 'index.html'
       - 'movement.json'
   schedule:
-    - cron: '17 * * * *'
+    - cron: '7,22,37,52 * * * *'
 permissions:
   contents: write
 jobs:
