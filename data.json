@@ -16,18 +16,18 @@
       "hasWorkIncome": true
     },
     "2026-12": {
-      "count": 0,
+      "count": 2,
       "deposit": 0,
-      "averageMinutes": 0,
-      "hourly": 0,
-      "travelHourly": 0,
+      "averageMinutes": 37,
+      "hourly": 34865,
+      "travelHourly": 34865,
       "km": 0,
       "fuel": 0,
-      "income": 0,
-      "estimatedTax": 0,
-      "afterTaxIncome": 0,
-      "netProfit": 0,
-      "afterFuel": 0,
+      "income": 43000,
+      "estimatedTax": 1419,
+      "afterTaxIncome": 41581,
+      "netProfit": 41581,
+      "afterFuel": 41581,
       "hasWorkIncome": true
     }
   },
@@ -51,8 +51,8 @@
     {
       "start": "2026-11-22",
       "end": "2026-12-05",
-      "income": 186750,
-      "cars": 9,
+      "income": 229750,
+      "cars": 11,
       "incentive": 14000,
       "parkingExcluded": 6000
     }
@@ -62,8 +62,8 @@
       "class": "중형",
       "내부만": null,
       "외부만": {
-        "average": 43.8,
-        "count": 5
+        "average": 42.3,
+        "count": 6
       },
       "내부+외부": {
         "average": 90,
@@ -74,8 +74,8 @@
       "class": "대형",
       "내부만": null,
       "외부만": {
-        "average": 47,
-        "count": 1
+        "average": 43,
+        "count": 2
       },
       "내부+외부": {
         "average": 67.5,
@@ -110,18 +110,18 @@
       }
     }
   ],
-  "count": 27,
+  "count": 29,
   "deposit": 436589,
-  "averageMinutes": 58.5,
-  "hourly": 23711,
-  "travelHourly": 17312,
+  "averageMinutes": 57,
+  "hourly": 24211,
+  "travelHourly": 17893,
   "km": 243.2,
   "fuel": 34953,
-  "income": 624000,
-  "estimatedTax": 20592,
-  "afterTaxIncome": 603408,
-  "netProfit": 568455,
-  "afterFuel": 568455,
+  "income": 667000,
+  "estimatedTax": 22011,
+  "afterTaxIncome": 644989,
+  "netProfit": 610036,
+  "afterFuel": 610036,
   "hasWorkIncome": true,
-  "updatedAt": "2026-12-01T19:32:44.919Z"
+  "updatedAt": "2026-12-02T02:44:45.678Z"
 }
